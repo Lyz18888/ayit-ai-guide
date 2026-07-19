@@ -1,0 +1,15 @@
+{
+  "name": "ayit-ai-guide",
+  "version": "1.0.0",
+  "description": "安阳工学院AI新生指南",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@vercel/kv": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

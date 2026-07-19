@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园指南 - 安阳工学院AI新生指南</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="../js/page-sync.js"></script>
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #002255 0%, #003380 50%, #0047b3 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl) var(--spacing-xl);
+            color: #fff;
+            margin-bottom: var(--spacing-xl);
+        }
+        .page-hero h1 {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: var(--spacing-sm);
+        }
+        .page-hero p {
+            color: rgba(255,255,255,0.85);
+            font-size: var(--font-size-base);
+        }
+        .content-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            transition: box-shadow var(--transition-fast);
+        }
+        .content-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .content-item .item-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: #fff;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        /* Carousel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: var(--spacing-lg) auto;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            background: var(--bg);
+        }
+        .carousel-slides {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+        }
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+        }
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        .carousel-slide img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: rgba(0,0,0,0.4);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+            transition: background var(--transition-fast);
+            border: none;
+            user-select: none;
+        }
+        .carousel-btn:hover {
+            background: rgba(0,0,0,0.65);
+        }
+        .carousel-btn.prev { left: 12px; }
+        .carousel-btn.next { right: 12px; }
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: var(--spacing-md);
+        }
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: var(--radius-full);
+            background: var(--border);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+        .carousel-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+        @media (max-width: 767px) {
+            .page-hero { padding: var(--spacing-xl) var(--spacing-lg); }
+            .carousel-btn { width: 32px; height: 32px; font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="../index.html" class="header-logo">
+                <span class="header-logo-text">安阳工学院</span>
+                <span class="header-logo-sub">AI新生指南</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../index.html" class="header-nav-item">返回首页</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-wrapper">
+            <!-- Hero -->
+            <div class="page-hero">
+                <h1>校园指南</h1>
+                <p>校园地图、教学楼、图书馆、食堂、医务室、快递站、澡堂点位</p>
+            </div>
+
+            <!-- Content -->
+            <div class="page-detail">
+                <div class="page-detail-body" id="contentContainer">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            var STORAGE_KEY = 'pageContent_campus-guide';
+            var container = document.getElementById('contentContainer');
+            var carouselTimer = null;
+            var currentSlide = 0;
+            var slidesData = [];
+
+            function loadData() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) {
+                        showEmpty();
+                        return;
+                    }
+                    var data = JSON.parse(raw);
+                    renderContent(data);
+                } catch (e) {
+                    console.error('读取数据失败:', e);
+                    showEmpty();
+                }
+            }
+
+            function showEmpty() {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🏫</div><div class="empty-state-title">暂无内容</div><div class="empty-state-desc">校园指南数据尚未发布，请稍后再来查看</div></div>';
+            }
+
+            function renderContent(data) {
+                var html = '';
+
+                // Render texts
+                if (data.texts && data.texts.length > 0) {
+                    html += '<div class="space-y-4">';
+                    data.texts.forEach(function(item, index) {
+                        html += '<div class="content-item flex items-start gap-4">';
+                        html += '<span class="item-index">' + (index + 1) + '</span>';
+                        html += '<div class="flex-1 text-secondary leading-relaxed">' + item.content + '</div>';
+                        html += '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                // Render images with carousel
+                if (data.images && data.images.length > 0) {
+                    slidesData = data.images.slice().sort(function(a, b) { return (a.order || 0) - (b.order || 0); });
+                    html += '<div class="divider mt-xl"></div>';
+                    html += '<h2 class="text-xl font-bold text-primary mt-lg mb-md" style="color:var(--primary);">校园图集</h2>';
+
+                    html += '<div class="carousel-container" id="carousel">';
+                    html += '<div class="carousel-slides" id="carouselSlides">';
+                    slidesData.forEach(function(img, idx) {
+                        html += '<div class="carousel-slide' + (idx === 0 ? ' active' : '') + '" data-index="' + idx + '">';
+                        html += '<img src="' + img.src + '" alt="校园图片" onerror="this.parentElement.innerHTML=\'<div style=padding:40px;color:var(--text-muted);>图片加载失败</div>\'">';
+                        html += '</div>';
+                    });
+                    html += '</div>';
+
+                    if (slidesData.length > 1) {
+                        html += '<button class="carousel-btn prev" onclick="prevSlide()">‹</button>';
+                        html += '<button class="carousel-btn next" onclick="nextSlide()">›</button>';
+                        html += '<div class="carousel-dots" id="carouselDots">';
+                        slidesData.forEach(function(img, idx) {
+                            html += '<button class="carousel-dot' + (idx === 0 ? ' active' : '') + '" data-index="' + idx + '" onclick="goToSlide(' + idx + ')"></button>';
+                        });
+                        html += '</div>';
+                    }
+                    html += '</div>';
+                }
+
+                // No data at all
+                if ((!data.texts || data.texts.length === 0) && (!data.images || data.images.length === 0)) {
+                    showEmpty();
+                    return;
+                }
+
+                container.innerHTML = html;
+
+                // Start auto-play if more than 1 image
+                if (slidesData.length > 1) {
+                    startAutoPlay();
+                }
+            }
+
+            // Carousel functions (exposed globally)
+            window.goToSlide = function(index) {
+                if (index < 0) index = slidesData.length - 1;
+                if (index >= slidesData.length) index = 0;
+                currentSlide = index;
+
+                var slides = document.querySelectorAll('.carousel-slide');
+                var dots = document.querySelectorAll('.carousel-dot');
+                slides.forEach(function(s, i) {
+                    s.classList.toggle('active', i === index);
+                });
+                if (dots.length) {
+                    dots.forEach(function(d, i) {
+                        d.classList.toggle('active', i === index);
+                    });
+                }
+                resetAutoPlay();
+            };
+
+            window.nextSlide = function() {
+                goToSlide(currentSlide + 1);
+            };
+
+            window.prevSlide = function() {
+                goToSlide(currentSlide - 1);
+            };
+
+            function startAutoPlay() {
+                stopAutoPlay();
+                carouselTimer = setInterval(function() {
+                    goToSlide(currentSlide + 1);
+                }, 3000);
+            }
+
+            function stopAutoPlay() {
+                if (carouselTimer) {
+                    clearInterval(carouselTimer);
+                    carouselTimer = null;
+                }
+            }
+
+            function resetAutoPlay() {
+                stopAutoPlay();
+                startAutoPlay();
+            }
+
+            // 等待服务器同步完成后加载数据
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    setTimeout(loadData, 300);
+                });
+            } else {
+                setTimeout(loadData, 300);
+            }
+        })();
+    </script>
+</body>
+</html>

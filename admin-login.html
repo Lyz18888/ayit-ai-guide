@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安阳工学院AI新生助手 - 管理后台登录</title>
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#003380',
+                        'primary-dark': '#001a4d',
+                        'primary-light': '#0047b3',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- 自定义CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* 登录页面专用补充样式 */
+        .login-error {
+            color: #e74c3c;
+            background-color: #fdecea;
+            border: 1px solid #e74c3c;
+            border-radius: 4px;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-align: center;
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-5px); }
+            40% { transform: translateX(5px); }
+            60% { transform: translateX(-3px); }
+            80% { transform: translateX(3px); }
+        }
+
+        .login-error.fade-out {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-card">
+            <!-- 顶部：学校名称 + 系统图标 -->
+            <div class="login-header">
+                <div class="login-logo">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="login-title">安阳工学院AI新生助手</div>
+                <div class="login-subtitle">管理后台</div>
+            </div>
+
+            <!-- 登录表单 -->
+            <div class="login-form" id="loginForm">
+                <!-- 错误提示区域 -->
+                <div id="errorContainer"></div>
+
+                <!-- 账号输入框 -->
+                <div class="form-group">
+                    <div class="login-form-input-icon">
+                        <span class="login-input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </span>
+                        <input type="text" class="form-input" id="loginAccount" placeholder="请输入管理员账号" autocomplete="username" maxlength="20">
+                    </div>
+                </div>
+
+                <!-- 密码输入框 -->
+                <div class="form-group">
+                    <div class="login-form-input-icon">
+                        <span class="login-input-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </span>
+                        <input type="password" class="form-input" id="loginPassword" placeholder="请输入管理员密码" autocomplete="current-password">
+                    </div>
+                </div>
+
+                <!-- 登录按钮 -->
+                <button class="btn btn-primary btn-block login-btn" id="loginBtn">
+                    <span id="btnText">登录</span>
+                    <span id="btnSpinner" class="hidden">
+                        <svg class="animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                        </svg>
+                    </span>
+                </button>
+            </div>
+
+            <!-- 底部：返回首页链接 -->
+            <div class="login-footer">
+                <a href="index.html">← 返回首页</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自定义JS -->
+    <script src="js/admin-login.js" defer></script>
+</body>
+</html>

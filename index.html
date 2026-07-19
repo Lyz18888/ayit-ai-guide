@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>安阳工学院AI新生入学指南</title>
+    <meta name="description" content="安阳工学院AI新生入学智能咨询服务平台 - 24小时在线">
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 自定义样式 -->
+    <link rel="stylesheet" href="css/main.css">
+    <!-- 自定义JS（defer延迟执行） -->
+    <script src="js/user-main.js" defer></script>
+</head>
+<body>
+
+    <!-- ===== 头部导航栏 ===== -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="header-logo">
+                <span class="header-logo-text" style="font-size:20px;">你好，欢迎来到安阳工学院 AI 新生助手</span>
+                <span class="header-logo-sub" style="display:block;font-size:12px;color:var(--text-muted);">24 小时新生入学智能咨询服务平台</span>
+            </div>
+            <nav class="header-nav">
+                <a href="admin-login.html" class="header-nav-item">管理员登录</a>
+            </nav>
+            <!-- 移动端菜单按钮（保留结构） -->
+            <button class="header-menu-btn" id="headerMenuBtn" type="button" aria-label="菜单">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <!-- ===== 主内容区域 ===== -->
+    <main class="main-content has-tab-bar" id="mainContent">
+        <div class="content-wrapper">
+            <!-- 移动端显示的副标题（仅在手机端展示） -->
+            <div class="mobile-subtitle">
+                24 小时新生入学智能咨询服务平台
+            </div>
+
+            <!-- 左右分栏布局 -->
+            <div class="content-split" id="contentSplit">
+                <!-- 左侧：AI对话面板 -->
+                <div class="content-main">
+                    <div class="chat-container" id="chatContainer">
+                        <!-- AI信息栏 -->
+                        <div class="chat-header">
+                            <div class="chat-header-avatar" id="aiAvatar">🤖</div>
+                            <div class="chat-header-info">
+                                <div class="chat-header-name">
+                                    <span id="aiName">安工小梁</span>
+                                </div>
+                                <div class="chat-header-status">在线</div>
+                            </div>
+                        </div>
+
+                        <!-- 快捷热门问题标签区 -->
+                        <div class="chat-quick-questions" id="quickQuestions" style="border-top:none;border-bottom:1px solid var(--border);">
+                            <!-- JS动态生成 -->
+                        </div>
+
+                        <!-- 对话消息区 -->
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- JS动态生成消息 -->
+                        </div>
+
+                        <!-- 输入区 -->
+                        <div class="chat-input-area">
+                            <div class="chat-input-wrapper">
+                                <input
+                                    type="text"
+                                    class="chat-input"
+                                    id="chatInput"
+                                    placeholder="输入您的问题..."
+                                    autocomplete="off"
+                                >
+                                <button class="chat-send-btn" id="sendBtn" type="button" aria-label="发送">
+                                    ▶
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：功能快捷卡片导航（PC端显示） -->
+                <aside class="content-sidebar" id="sidebar">
+                    <!-- 功能卡片区域 -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-card-title">📌 快捷功能</h3>
+                        <div style="display:flex;flex-direction:column;gap:12px;">
+
+                            <!-- 功能1 -->
+                            <a href="pages/campus-guide.html" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--primary-transparent-light);transition:all var(--transition-fast);text-decoration:none;color:var(--text-primary);">
+                                <span style="width:40px;height:40px;border-radius:var(--radius-md);background:var(--primary-transparent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🗺️</span>
+                                <div style="flex:1;min-width:0;">
+                                    <div style="font-size:14px;font-weight:600;color:var(--text-primary);">校园地图导航</div>
+                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">查看校园各建筑位置</div>
+                                </div>
+                                <span style="color:var(--text-muted);font-size:14px;">→</span>
+                            </a>
+
+                            <!-- 功能2 -->
+                            <a href="pages/report-material.html" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--primary-transparent-light);transition:all var(--transition-fast);text-decoration:none;color:var(--text-primary);">
+                                <span style="width:40px;height:40px;border-radius:var(--radius-md);background:var(--primary-transparent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📋</span>
+                                <div style="flex:1;min-width:0;">
+                                    <div style="font-size:14px;font-weight:600;color:var(--text-primary);">报到材料清单</div>
+                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">新生入学必备材料</div>
+                                </div>
+                                <span style="color:var(--text-muted);font-size:14px;">→</span>
+                            </a>
+
+                            <!-- 功能3 -->
+                            <a href="pages/traffic-route.html" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--primary-transparent-light);transition:all var(--transition-fast);text-decoration:none;color:var(--text-primary);">
+                                <span style="width:40px;height:40px;border-radius:var(--radius-md);background:var(--primary-transparent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🚌</span>
+                                <div style="flex:1;min-width:0;">
+                                    <div style="font-size:14px;font-weight:600;color:var(--text-primary);">交通路线查询</div>
+                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">来校交通方式指南</div>
+                                </div>
+                                <span style="color:var(--text-muted);font-size:14px;">→</span>
+                            </a>
+
+                            <!-- 功能4 -->
+                            <a href="pages/policy-answer.html" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--primary-transparent-light);transition:all var(--transition-fast);text-decoration:none;color:var(--text-primary);">
+                                <span style="width:40px;height:40px;border-radius:var(--radius-md);background:var(--primary-transparent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📖</span>
+                                <div style="flex:1;min-width:0;">
+                                    <div style="font-size:14px;font-weight:600;color:var(--text-primary);">政策解答专区</div>
+                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">奖学金、转专业等政策</div>
+                                </div>
+                                <span style="color:var(--text-muted);font-size:14px;">→</span>
+                            </a>
+
+                            <!-- 功能5 -->
+                            <a href="pages/senior-consult.html" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius-md);background:var(--primary-transparent-light);transition:all var(--transition-fast);text-decoration:none;color:var(--text-primary);">
+                                <span style="width:40px;height:40px;border-radius:var(--radius-md);background:var(--primary-transparent);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">👥</span>
+                                <div style="flex:1;min-width:0;">
+                                    <div style="font-size:14px;font-weight:600;color:var(--text-primary);">咨询学长学姐</div>
+                                    <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">在校生在线答疑</div>
+                                </div>
+                                <span style="color:var(--text-muted);font-size:14px;">→</span>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <!-- 校园联系信息卡片 -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-card-title">📞 校园服务</h3>
+                        <div id="campusServiceInfo" style="display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--text-secondary);">
+                            <!-- JS动态渲染 -->
+                        </div>
+                    </div>
+
+                    <!-- 校园卡 & 军训服预约卡片 -->
+                    <div class="sidebar-card">
+                        <h3 class="sidebar-card-title">🎫 校园卡 & 军训服预约</h3>
+                        <div style="display:flex;flex-direction:column;gap:12px;font-size:13px;color:var(--text-secondary);">
+
+                            <!-- 校园卡图片 -->
+                            <div style="padding:8px 0;">
+                                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">校园卡样式</div>
+                                <div id="campusCardImageDisplay" style="text-align:center;padding:12px;background:var(--primary-transparent-light);border-radius:var(--radius-md);font-size:12px;color:var(--text-muted);">暂无图片</div>
+                            </div>
+
+                            <!-- 军训服图片 -->
+                            <div style="padding:8px 0;border-top:1px solid var(--border-light);">
+                                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:6px;">军训服样式</div>
+                                <div id="uniformImageDisplay" style="text-align:center;padding:12px;background:var(--primary-transparent-light);border-radius:var(--radius-md);font-size:12px;color:var(--text-muted);">暂无图片</div>
+                            </div>
+
+                            <!-- 校园卡预约表单 -->
+                            <div style="padding:8px 0;border-top:1px solid var(--border-light);">
+                                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">校园卡预约</div>
+                                <div style="display:flex;flex-direction:column;gap:8px;">
+                                    <input type="text" class="chat-input" id="cardName" placeholder="请输入姓名" style="font-size:13px;">
+                                    <input type="text" class="chat-input" id="cardPhone" placeholder="请输入联系方式" style="font-size:13px;">
+                                    <button class="btn btn-primary" onclick="submitCardReservation()" type="button" style="font-size:13px;padding:8px 16px;">提交预约</button>
+                                </div>
+                            </div>
+
+                            <!-- 军训服预约表单 -->
+                            <div style="padding:8px 0;border-top:1px solid var(--border-light);">
+                                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">军训服预约</div>
+                                <div style="display:flex;flex-direction:column;gap:8px;">
+                                    <input type="text" class="chat-input" id="uniformName" placeholder="请输入姓名" style="font-size:13px;">
+                                    <input type="text" class="chat-input" id="uniformPhone" placeholder="请输入联系方式" style="font-size:13px;">
+                                    <input type="text" class="chat-input" id="uniformSize" placeholder="请输入衣服尺码（建议大一点）" style="font-size:13px;">
+                                    <input type="text" class="chat-input" id="uniformShoeSize" placeholder="请输入鞋码（建议大一点）" style="font-size:13px;">
+                                    <button class="btn btn-primary" onclick="submitUniformReservation()" type="button" style="font-size:13px;padding:8px 16px;">提交预约</button>
+                                </div>
+                            </div>
+
+                            <!-- 我的预约状态 -->
+                            <div style="padding:8px 0;border-top:1px solid var(--border-light);">
+                                <div style="font-size:13px;font-weight:600;color:var(--text-primary);margin-bottom:8px;">我的预约</div>
+                                <div id="myReservationStatus" style="padding:8px;background:var(--primary-transparent-light);border-radius:var(--radius-md);font-size:12px;color:var(--text-muted);text-align:center;">暂无预约信息</div>
+                                <!-- 撤销按钮已移动到预约状态区域内，每个预约单独显示撤销按钮 -->
+                                <div id="cancelReservationArea" style="display:none;"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== 底部导航Tab栏 ===== -->
+    <nav class="tab-bar" id="tabBar">
+        <div class="tab-bar-inner">
+            <!-- Tab 0: 报到资料 -->
+            <div class="tab-bar-item active" data-tab-index="0">
+                <span class="tab-icon">📋</span>
+                <span class="tab-label">报到资料</span>
+            </div>
+            <!-- Tab 1: 校园指南 -->
+            <div class="tab-bar-item" data-tab-index="1">
+                <span class="tab-icon">🗺️</span>
+                <span class="tab-label">校园指南</span>
+            </div>
+            <!-- Tab 2: 交通路线 -->
+            <div class="tab-bar-item" data-tab-index="2">
+                <span class="tab-icon">🚌</span>
+                <span class="tab-label">交通路线</span>
+            </div>
+            <!-- Tab 3: 政策解答 -->
+            <div class="tab-bar-item" data-tab-index="3">
+                <span class="tab-icon">📖</span>
+                <span class="tab-label">政策解答</span>
+            </div>
+            <!-- Tab 4: 咨询学长 -->
+            <div class="tab-bar-item" data-tab-index="4">
+                <span class="tab-icon">👥</span>
+                <span class="tab-label">咨询学长</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== 公告弹窗（默认隐藏） ===== -->
+    <div class="announcement-overlay" id="announcementOverlay">
+        <div class="announcement-modal">
+            <!-- 公告横幅 -->
+            <div class="announcement-banner">
+                <span class="announcement-banner-icon">📢</span>
+                <div class="announcement-banner-title" id="announcementModalTitle">公告</div>
+            </div>
+            <!-- 公告正文 -->
+            <div class="announcement-content" id="announcementModalContent">
+                <!-- 动态填充 -->
+            </div>
+            <!-- 公告时间 -->
+            <div class="announcement-time" id="announcementModalTime"></div>
+            <!-- 关闭按钮 -->
+            <div class="announcement-actions">
+                <button class="btn btn-primary" id="announcementCloseBtn" type="button">我知道了</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

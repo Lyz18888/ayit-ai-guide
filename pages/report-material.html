@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报到资料 - 安阳工学院AI新生指南</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link rel="stylesheet" href="../css/main.css">
+    <script src="../js/page-sync.js"></script>
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #002255 0%, #003380 50%, #0047b3 100%);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-2xl) var(--spacing-xl);
+            color: #fff;
+            margin-bottom: var(--spacing-xl);
+        }
+        .page-hero h1 {
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: var(--spacing-sm);
+        }
+        .page-hero p {
+            color: rgba(255,255,255,0.85);
+            font-size: var(--font-size-base);
+        }
+        .content-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            transition: box-shadow var(--transition-fast);
+        }
+        .content-item:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .content-item .item-index {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-full);
+            background: var(--primary);
+            color: #fff;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+        .image-grid img {
+            width: 100%;
+            height: auto;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+        }
+        .image-grid img:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-md);
+        }
+        @media (max-width: 767px) {
+            .page-hero { padding: var(--spacing-xl) var(--spacing-lg); }
+            .image-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-inner">
+            <a href="../index.html" class="header-logo">
+                <span class="header-logo-text">安阳工学院</span>
+                <span class="header-logo-sub">AI新生指南</span>
+            </a>
+            <nav class="header-nav">
+                <a href="../index.html" class="header-nav-item">返回首页</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-wrapper">
+            <!-- Hero -->
+            <div class="page-hero">
+                <h1>报到资料</h1>
+                <p>新生证件清单、档案、团组织关系、助学贷款材料、打印复印要求</p>
+            </div>
+
+            <!-- Content -->
+            <div class="page-detail">
+                <div class="page-detail-body" id="contentContainer">
+                    <!-- Rendered by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            var STORAGE_KEY = 'pageContent_report-material';
+            var container = document.getElementById('contentContainer');
+
+            function loadData() {
+                try {
+                    var raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) {
+                        showEmpty();
+                        return;
+                    }
+                    var data = JSON.parse(raw);
+                    renderContent(data);
+                } catch (e) {
+                    console.error('读取数据失败:', e);
+                    showEmpty();
+                }
+            }
+
+            function showEmpty() {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-title">暂无内容</div><div class="empty-state-desc">报到资料数据尚未发布，请稍后再来查看</div></div>';
+            }
+
+            function renderContent(data) {
+                var html = '';
+
+                // Render texts
+                if (data.texts && data.texts.length > 0) {
+                    html += '<div class="space-y-4">';
+                    data.texts.forEach(function(item, index) {
+                        html += '<div class="content-item flex items-start gap-4">';
+                        html += '<span class="item-index">' + (index + 1) + '</span>';
+                        html += '<div class="flex-1 text-secondary leading-relaxed">' + item.content + '</div>';
+                        html += '</div>';
+                    });
+                    html += '</div>';
+                }
+
+                // Render images
+                if (data.images && data.images.length > 0) {
+                    var sortedImages = data.images.slice().sort(function(a, b) { return (a.order || 0) - (b.order || 0); });
+                    html += '<div class="divider mt-xl"></div>';
+                    html += '<h2 class="text-xl font-bold text-primary mt-lg mb-md" style="color:var(--primary);">相关图片</h2>';
+                    html += '<div class="image-grid">';
+                    sortedImages.forEach(function(img) {
+                        html += '<div><img src="' + img.src + '" alt="报到资料图片" loading="lazy" onerror="this.style.display=\'none\'"></div>';
+                    });
+                    html += '</div>';
+                }
+
+                // No data at all
+                if ((!data.texts || data.texts.length === 0) && (!data.images || data.images.length === 0)) {
+                    showEmpty();
+                    return;
+                }
+
+                container.innerHTML = html;
+            }
+
+            // 等待服务器同步完成后加载数据
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    setTimeout(loadData, 300);
+                });
+            } else {
+                setTimeout(loadData, 300);
+            }
+        })();
+    </script>
+</body>
+</html>
